@@ -1,0 +1,25 @@
+{
+ "disco": "Demo DISCO",
+ "reference_no": "00 00000 0000000",
+ "consumer_name": "Demo Consumer",
+ "tariff_category": "A-1(a)",
+ "sanctioned_load_kw": 3,
+ "multiplying_factor": 1,
+ "billing_month": "2026-10",
+ "protected_status": "protected",
+ "previous_reading": 1000,
+ "present_reading": 1250,
+ "units_billed": 250,
+ "charges": [
+  {
+   "name": "energy",
+   "amount": 3252.5
+  },
+  {
+   "name": "fixed",
+   "amount": 900
+  }
+ ],
+ "arrears": 0,
+ "total_payable": 4152.5
+}

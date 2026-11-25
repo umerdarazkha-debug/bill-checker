@@ -1,0 +1,35 @@
+{
+ "disco": "Demo DISCO",
+ "reference_no": "00 00000 0000000",
+ "consumer_name": "Demo Consumer",
+ "tariff_category": "A-1(a)",
+ "sanctioned_load_kw": 3,
+ "multiplying_factor": 1,
+ "billing_month": "2026-10",
+ "protected_status": "unprotected",
+ "previous_reading": 2000,
+ "present_reading": 2300,
+ "units_billed": 300,
+ "net_metering": {
+  "import_units": 300,
+  "export_units": 100,
+  "export_credit_amount": 500,
+  "units_billed": 300
+ },
+ "charges": [
+  {
+   "name": "energy",
+   "amount": 9930
+  },
+  {
+   "name": "fixed",
+   "amount": 1050
+  },
+  {
+   "name": "export_credit",
+   "amount": -500
+  }
+ ],
+ "arrears": 0,
+ "total_payable": 10480
+}

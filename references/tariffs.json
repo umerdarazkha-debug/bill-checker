@@ -1,0 +1,52 @@
+{
+  "_readme": "Residential electricity tariff table used by scripts/check_bill.py. Update steps are in references/update-tariffs.md. Every rule has source_url, checked and verified. verified:false means the script prints UNVERIFIED RULE whenever it uses the rule.",
+  "tables": {
+    "A-1 residential non-ToU": {
+      "effective": "2026-02",
+      "sro": "S.R.O. 279(I)/2026",
+      "source_url": "https://iesco.com.pk/tariff-guide",
+      "checked": "2026-11-26",
+      "verified": true,
+      "verified_note": "Per-kWh rates and fixed charges read from the IESCO Tariff Guide page (a DISCO official page) on the checked date. The NEPRA uniform tariff applies to all DISCOs, but the K-Electric guide and any later notification must be checked separately. The page was read through an automatic summariser: compare each number with the page before relying on a complaint.",
+      "protected": [
+        {"from": 1, "to": 100, "rate": 10.54, "fixed_per_kw": 200},
+        {"from": 101, "to": 200, "rate": 13.01, "fixed_per_kw": 300}
+      ],
+      "unprotected": [
+        {"from": 1, "to": 100, "rate": 22.44, "fixed_per_kw": 275},
+        {"from": 101, "to": 200, "rate": 28.91, "fixed_per_kw": 300},
+        {"from": 201, "to": 300, "rate": 33.10, "fixed_per_kw": 350},
+        {"from": 301, "to": 400, "rate": 36.46, "fixed_per_kw": 400},
+        {"from": 401, "to": 500, "rate": 38.95, "fixed_per_kw": 500},
+        {"from": 501, "to": 600, "rate": 40.22, "fixed_per_kw": 675},
+        {"from": 601, "to": 700, "rate": 41.85, "fixed_per_kw": 675},
+        {"from": 701, "to": 99999999, "rate": 47.20, "fixed_per_kw": 675}
+      ],
+      "lifeline": [
+        {"from": 1, "to": 50, "rate": 3.95, "fixed_per_kw": 0},
+        {"from": 51, "to": 100, "rate": 7.74, "fixed_per_kw": 0}
+      ]
+    }
+  },
+  "rules": {
+    "slab_method": {"value": "whole_consumption_at_slab_rate", "verified": false,
+      "source_url": "https://iesco.com.pk/tariff-guide", "checked": "2026-11-26",
+      "detail": "Assumed: all units are billed at the rate of the slab the total falls in. The alternative is 'incremental' (each slab's units at that slab's rate). The page does not state the method. Use --method incremental to compare."},
+    "protected_threshold_units": {"value": 200, "verified": false,
+      "source_url": "https://iesco.com.pk/tariff-guide", "checked": "2026-11-26",
+      "detail": "Protected = non-ToU residential using up to 200 units. NEPRA documents also tie it to the last 6 months. Exact test not verified."},
+    "fixed_charge_basis": {"value": "per kW of sanctioned load per month", "verified": true,
+      "source_url": "https://iesco.com.pk/tariff-guide", "checked": "2026-11-26",
+      "detail": "Page states fixed charges for non-ToU domestic consumers apply based on sanctioned load."},
+    "gst": {"value": null, "verified": false, "source_url": "https://www.fbr.gov.pk", "checked": "2026-11-26",
+      "detail": "GST rate and its base on electricity bills not confirmed from an official page. Not recomputed."},
+    "electricity_duty": {"value": null, "verified": false, "source_url": "", "checked": "2026-11-26",
+      "detail": "Provincial duty. No official page checked. Not recomputed."},
+    "tv_fee": {"value": null, "verified": false, "source_url": "", "checked": "2026-11-26",
+      "detail": "PTV fee amount not confirmed. Not recomputed."},
+    "fpa_qta": {"value": null, "verified": false, "source_url": "https://nepra.org.pk", "checked": "2026-11-26",
+      "detail": "Fuel price and quarterly adjustments change every month by NEPRA decision. Not recomputed. Compare against the NEPRA notification for the month."},
+    "net_metering_buyback_rate": {"value": null, "verified": false, "source_url": "https://nepra.org.pk", "checked": "2026-11-26",
+      "detail": "Export buyback rate not confirmed. Pass --buyback-rate PKR_PER_KWH from your agreement or the current NEPRA rule."}
+  }
+}
