@@ -23,6 +23,10 @@ Residential A-1 only. GST, duty, TV fee and FPA/QTA are not recomputed. This is 
 git clone https://github.com/umerdarazkha-debug/bill-checker ~/.claude/skills/bill-checker
 ```
 
+## Who made this
+
+Built by [Umer Daraz Khan](https://umerdarazkha-debug.github.io/), an SEO and AI search consultant. More free tools are on [my site](https://umerdarazkha-debug.github.io/#tools).
+
 ## License
 
 MIT
